@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050f20}
+body{font-family:'Inter',system-ui,sans-serif;color:#e8f1fb;-webkit-font-smoothing:antialiased}
+.stage{position:relative;overflow:hidden;background:
+  radial-gradient(900px 500px at 88% 8%,rgba(46,230,197,.16),transparent 60%),
+  radial-gradient(900px 600px at 6% 108%,rgba(77,163,255,.20),transparent 60%),
+  linear-gradient(120deg,#050f20 0%,#0a2447 58%,#0e4572 100%)}
+.stage::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(130,190,255,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(130,190,255,.055) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.abs{position:absolute}
+.eyebrow{font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7fd6ff}
+.chip{display:inline-block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 12px;font-size:12px}
+.chip.blue{background:rgba(77,163,255,.18);color:#9fd0ff;border:1px solid rgba(77,163,255,.6)}
+.chip.teal{background:rgba(46,230,197,.16);color:#7ff3dd;border:1px solid rgba(46,230,197,.6)}
+.chip.grey{background:rgba(255,255,255,.08);color:#b9cde2;border:1px solid rgba(255,255,255,.22)}
+
+.stage{width:1280px;height:640px}
+h1{font-size:78px;font-weight:800;letter-spacing:-.025em;line-height:1.03;color:#fff}
+.sub{font-size:27px;line-height:1.45;color:#c6d9ee;font-weight:500}
+.row{position:absolute;left:84px;top:468px;display:flex;gap:14px}
+.pill{font-size:20px;font-weight:700;padding:12px 22px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#e6f0fb}
+.pill.blue{border-color:rgba(77,163,255,.8);background:rgba(77,163,255,.2);color:#cfe6ff}
+.pill.teal{border-color:rgba(46,230,197,.8);background:rgba(46,230,197,.18);color:#c6fbef}
+</style></head><body>
+<div class="stage">
+  <div class="abs eyebrow" style="left:84px;top:78px;font-size:18px">Network security lab &nbsp;·&nbsp; FortiOS &nbsp;·&nbsp; EVE-NG</div>
+  <h1 class="abs" style="left:84px;top:122px;width:800px">FortiGate Secure<br>Branch Network</h1>
+  <p class="sub abs" style="left:84px;top:318px;width:760px">Two branches, one encrypted tunnel, layered defenses &mdash; built, secured and investigated.</p>
+  <div class="abs" style="left:880px;top:90px;width:300px;height:345px"><svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#2ee6c5"/></linearGradient>
+    <linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(77,163,255,.30)"/><stop offset="1" stop-color="rgba(46,230,197,.10)"/></linearGradient>
+    <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g filter="url(#gl)">
+    <path d="M200 14 L372 74 V212 C372 318 300 392 200 440 C100 392 28 318 28 212 V74 Z" fill="url(#sf)" stroke="url(#sg)" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <path d="M200 52 L338 100 V210 C338 296 282 356 200 396 C118 356 62 296 62 210 V100 Z" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+  <g stroke="url(#sg)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="146" y="196" width="108" height="86" rx="14" fill="rgba(5,15,32,.75)"/>
+    <path d="M168 196 V168 a32 32 0 0 1 64 0 V196"/>
+  </g>
+  <circle cx="200" cy="233" r="11" fill="#2ee6c5"/><rect x="195" y="236" width="10" height="26" rx="5" fill="#2ee6c5"/>
+  <g stroke="rgba(127,214,255,.55)" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M62 150 H20"/><path d="M62 250 H8"/><path d="M338 150 H382"/><path d="M338 250 H394"/>
+  </g>
+  <g fill="#7fd6ff"><circle cx="20" cy="150" r="5"/><circle cx="8" cy="250" r="5"/><circle cx="382" cy="150" r="5"/><circle cx="394" cy="250" r="5"/></g>
+</svg>
+</div>
+  <div class="row"><span class="pill">IPsec VPN &nbsp;·&nbsp; HA</span><span class="pill blue">Blue Team defense</span><span class="pill teal">SOC log investigation</span></div>
+</div></body></html>

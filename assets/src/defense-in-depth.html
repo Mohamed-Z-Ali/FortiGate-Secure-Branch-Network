@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050f20}
+body{font-family:'Inter',system-ui,sans-serif;color:#e8f1fb;-webkit-font-smoothing:antialiased}
+.stage{position:relative;overflow:hidden;background:
+  radial-gradient(900px 500px at 88% 8%,rgba(46,230,197,.16),transparent 60%),
+  radial-gradient(900px 600px at 6% 108%,rgba(77,163,255,.20),transparent 60%),
+  linear-gradient(120deg,#050f20 0%,#0a2447 58%,#0e4572 100%)}
+.stage::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(130,190,255,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(130,190,255,.055) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.abs{position:absolute}
+.eyebrow{font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7fd6ff}
+.chip{display:inline-block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 12px;font-size:12px}
+.chip.blue{background:rgba(77,163,255,.18);color:#9fd0ff;border:1px solid rgba(77,163,255,.6)}
+.chip.teal{background:rgba(46,230,197,.16);color:#7ff3dd;border:1px solid rgba(46,230,197,.6)}
+.chip.grey{background:rgba(255,255,255,.08);color:#b9cde2;border:1px solid rgba(255,255,255,.22)}
+
+.stage{width:1200px;height:960px}
+.hd{position:absolute;left:36px;top:36px;right:36px;display:flex;align-items:center;justify-content:space-between}
+.hd .l{font-size:15px}
+.hd h2{font-size:36px;font-weight:800;letter-spacing:-.01em;margin-top:8px;color:#fff}
+.rows{position:absolute;left:36px;right:36px;top:128px;display:flex;flex-direction:column;gap:12px}
+.row{position:relative;height:98px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;padding:0 24px 0 0;overflow:hidden}
+.bar{width:7px;align-self:stretch;background:var(--c);box-shadow:0 0 18px var(--c)}
+.num{width:60px;text-align:center;font-size:24px;font-weight:800;color:var(--c);letter-spacing:.02em}
+.t{width:212px;font-size:15.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#fff}
+.d{flex:1;font-size:16px;line-height:1.45;color:#c8dbee;padding-right:22px}
+.d b{color:#fff}
+.cs{width:330px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.c{font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid;white-space:nowrap}
+.ft{position:absolute;left:36px;right:36px;bottom:24px;font-size:14px;color:#8fb0d0;display:flex;justify-content:space-between}
+</style></head><body><div class="stage">
+<div class="hd"><div><div class="eyebrow l">Blue Team &nbsp;·&nbsp; what we configured</div><h2>Defense in depth, layer by layer</h2></div><span class="chip blue" style="font-size:14px;padding:8px 16px">Blue Team</span></div>
+<div class="rows"><div class="row" style="--c:#4da3ff"><div class="bar"></div><div class="num">01</div><div class="t">Perimeter &amp; routing</div><div class="d">Dual-uplink default routes with distance-based preference, plus NAT toward the transit network.</div><div class="cs"><span class="c" style="border-color:#4da3ff99;color:#e4f2ff;background:#4da3ff22">port1 · AD 10</span><span class="c" style="border-color:#4da3ff99;color:#e4f2ff;background:#4da3ff22">port4 · AD 20</span><span class="c" style="border-color:#4da3ff99;color:#e4f2ff;background:#4da3ff22">NAT</span></div></div><div class="row" style="--c:#4aaeee"><div class="bar"></div><div class="num">02</div><div class="t">Access control</div><div class="d">Interface-to-interface firewall policies. Sources are tied to the <b>team4</b> user group, and unauthenticated clients are challenged by the authentication portal.</div><div class="cs"><span class="c" style="border-color:#4aaeee99;color:#e4f2ff;background:#4aaeee22">Identity-based</span><span class="c" style="border-color:#4aaeee99;color:#e4f2ff;background:#4aaeee22">Policy per direction</span></div></div><div class="row" style="--c:#45b9e0"><div class="bar"></div><div class="num">03</div><div class="t">Traffic inspection</div><div class="d">Security profiles attached to the policies and applied to inspected sessions.</div><div class="cs"><span class="c" style="border-color:#45b9e099;color:#e4f2ff;background:#45b9e022">Web Filter</span><span class="c" style="border-color:#45b9e099;color:#e4f2ff;background:#45b9e022">IPS</span><span class="c" style="border-color:#45b9e099;color:#e4f2ff;background:#45b9e022">Antivirus</span><span class="c" style="border-color:#45b9e099;color:#e4f2ff;background:#45b9e022">SSL inspection</span></div></div><div class="row" style="--c:#40c4d0"><div class="bar"></div><div class="num">04</div><div class="t">Encrypted transport</div><div class="d">IPsec site-to-site tunnel between the branches, with separate TOBranch / FROMBranch policies and NAT disabled on tunnel traffic.</div><div class="cs"><span class="c" style="border-color:#40c4d099;color:#e4f2ff;background:#40c4d022">IPsec VPN</span><span class="c" style="border-color:#40c4d099;color:#e4f2ff;background:#40c4d022">TOBranch / FROMBranch</span></div></div><div class="row" style="--c:#3bcfbf"><div class="bar"></div><div class="num">05</div><div class="t">Admin access</div><div class="d">Least-privilege administrator profile <b>VIP Guest</b> assigned to a restricted account: read-only on firewall, security profiles, VPN, system and logs.</div><div class="cs"><span class="c" style="border-color:#3bcfbf99;color:#e4f2ff;background:#3bcfbf22">RBAC</span><span class="c" style="border-color:#3bcfbf99;color:#e4f2ff;background:#3bcfbf22">Least privilege</span></div></div><div class="row" style="--c:#35d9b0"><div class="bar"></div><div class="num">06</div><div class="t">Resilience</div><div class="d">Active-Passive FortiGate HA pair with session pickup. Primary and secondary report as synchronized.</div><div class="cs"><span class="c" style="border-color:#35d9b099;color:#e4f2ff;background:#35d9b022">Priority 200 / 100</span><span class="c" style="border-color:#35d9b099;color:#e4f2ff;background:#35d9b022">Heartbeat on port4</span></div></div><div class="row" style="--c:#2ee6c5"><div class="bar"></div><div class="num">07</div><div class="t">Visibility</div><div class="d">Forward Traffic logging on the policies (UTM / All) and system dashboards: the data our SOC review starts from.</div><div class="cs"><span class="c" style="border-color:#2ee6c599;color:#e4f2ff;background:#2ee6c522">Logging: UTM / All</span><span class="c" style="border-color:#2ee6c599;color:#e4f2ff;background:#2ee6c522">Feeds the SOC workflow</span></div></div></div>
+<div class="ft"><span>Every layer is backed by a capture in this repository.</span><span>FortiOS 7.0.12 &nbsp;·&nbsp; EVE-NG</span></div>
+</div></body></html>

@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050f20}
+body{font-family:'Inter',system-ui,sans-serif;color:#e8f1fb;-webkit-font-smoothing:antialiased}
+.stage{position:relative;overflow:hidden;background:
+  radial-gradient(900px 500px at 88% 8%,rgba(46,230,197,.16),transparent 60%),
+  radial-gradient(900px 600px at 6% 108%,rgba(77,163,255,.20),transparent 60%),
+  linear-gradient(120deg,#050f20 0%,#0a2447 58%,#0e4572 100%)}
+.stage::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(130,190,255,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(130,190,255,.055) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.abs{position:absolute}
+.eyebrow{font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7fd6ff}
+.chip{display:inline-block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 12px;font-size:12px}
+.chip.blue{background:rgba(77,163,255,.18);color:#9fd0ff;border:1px solid rgba(77,163,255,.6)}
+.chip.teal{background:rgba(46,230,197,.16);color:#7ff3dd;border:1px solid rgba(46,230,197,.6)}
+.chip.grey{background:rgba(255,255,255,.08);color:#b9cde2;border:1px solid rgba(255,255,255,.22)}
+body{background:#06142b}</style></head><body><svg viewBox="0 0 1100 690" width="1100" height="690" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06142b"/><stop offset="1" stop-color="#0c2d54"/></linearGradient>
+ <linearGradient id="tun" gradientUnits="userSpaceOnUse" x1="306" y1="0" x2="794" y2="0"><stop offset="0" stop-color="#4da3ff"/><stop offset=".5" stop-color="#2ee6c5"/><stop offset="1" stop-color="#4da3ff"/></linearGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(130,190,255,.055)"/></pattern>
+ <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1100" height="700"><feGaussianBlur stdDeviation="4.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1100" height="690" fill="url(#bg)"/><rect width="1100" height="690" fill="url(#grid)"/>
+<text x="24" y="32" font-size="14" font-weight="800" letter-spacing="3" fill="#7fd6ff">LAB ARCHITECTURE</text>
+<text x="1076" y="32" font-size="13.5" font-weight="500" text-anchor="end" fill="#8fb0d0">EVE-NG &#183; 3 FortiGate VMs &#183; 4 Linux endpoints</text>
+
+<rect x="16" y="50" width="340" height="594" rx="22" fill="rgba(77,163,255,.07)" stroke="#3b82c4" stroke-opacity=".85" stroke-width="1.6"/>
+<rect x="744" y="50" width="340" height="594" rx="22" fill="rgba(46,230,197,.06)" stroke="#2bb9a1" stroke-opacity=".85" stroke-width="1.6"/>
+<text x="38" y="88" font-size="23" font-weight="800" fill="#fff">BRANCH A</text>
+<text x="38" y="110" font-size="14" fill="#a9c4e0">Standalone FortiGate &#183; dual uplink</text>
+<text x="766" y="88" font-size="23" font-weight="800" fill="#fff">BRANCH B</text>
+<text x="766" y="110" font-size="14" fill="#a9c4e0">Active-Passive HA cluster</text>
+
+<!-- transit network -->
+<rect x="396" y="160" width="308" height="310" rx="40" fill="rgba(255,255,255,.045)" stroke="#6f93b8" stroke-dasharray="8 6" stroke-width="1.7"/>
+<text x="550" y="196" font-size="13.5" font-weight="800" letter-spacing="2.4" text-anchor="middle" fill="#cfe3f7">TRANSIT NETWORK</text>
+<text x="550" y="224" font-size="22" font-weight="800" text-anchor="middle" fill="#fff">192.168.8.0/24</text>
+<text x="550" y="247" font-size="14" text-anchor="middle" fill="#a9c4e0">gateway 192.168.8.2</text>
+
+<!-- LAN links -->
+<g stroke="#5ea6e6" stroke-width="2.6" fill="none">
+ <path d="M186 220V290"/><path d="M186 430V500"/><path d="M830 220V290"/><path d="M994 220V290"/>
+</g>
+<!-- uplinks -->
+<g stroke="#8aa9c9" stroke-width="2.6" fill="none">
+ <path d="M306 345H396"/><path d="M306 405H396" stroke-dasharray="6 5"/>
+ <path d="M704 345H794"/><path d="M794 560H730Q704 560 704 534V470" stroke-dasharray="6 5"/>
+</g>
+<path d="M914 430V498" stroke="#ffb454" stroke-width="4" fill="none" filter="url(#glow)"/>
+
+<!-- tunnel -->
+<path d="M306 345H794" stroke="url(#tun)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 12" filter="url(#glow)" fill="none"/>
+<path d="M306 345H794" stroke="url(#tun)" stroke-width="2" opacity=".75" fill="none"/>
+
+<g><rect x="91" y="128" width="190" height="92" rx="14" fill="#0b2342" stroke="#4585bf" stroke-width="1.6"/>
+<g transform="translate(105,142)"><rect width="28" height="20" rx="3" fill="none" stroke="#9fd0ff" stroke-width="2"/><path d="M8 26H20M14 20V26" stroke="#9fd0ff" stroke-width="2"/></g>
+<text x="143" y="159" font-size="19" font-weight="800" fill="#fff">Linux2</text>
+<text x="105" y="186" font-size="15" font-weight="800" fill="#e0ecf9">192.168.60.0/24</text>
+<text x="105" y="206" font-size="13.5" fill="#a9c4e0">host 192.168.60.2</text></g>
+<g><rect x="91" y="500" width="190" height="92" rx="14" fill="#0b2342" stroke="#4585bf" stroke-width="1.6"/>
+<g transform="translate(105,514)"><rect width="28" height="20" rx="3" fill="none" stroke="#9fd0ff" stroke-width="2"/><path d="M8 26H20M14 20V26" stroke="#9fd0ff" stroke-width="2"/></g>
+<text x="143" y="531" font-size="19" font-weight="800" fill="#fff">Linux3</text>
+<text x="105" y="558" font-size="15" font-weight="800" fill="#e0ecf9">192.168.52.0/24</text>
+<text x="105" y="578" font-size="13.5" fill="#a9c4e0">host 192.168.52.2</text></g>
+<g><rect x="757" y="128" width="146" height="92" rx="14" fill="#0b2342" stroke="#4585bf" stroke-width="1.6"/>
+<g transform="translate(771,142)"><rect width="28" height="20" rx="3" fill="none" stroke="#9fd0ff" stroke-width="2"/><path d="M8 26H20M14 20V26" stroke="#9fd0ff" stroke-width="2"/></g>
+<text x="809" y="159" font-size="19" font-weight="800" fill="#fff">Linux1</text>
+<text x="771" y="186" font-size="15" font-weight="800" fill="#e0ecf9">192.168.6.0/24</text>
+<text x="771" y="206" font-size="13.5" fill="#a9c4e0">host 192.168.6.2</text></g>
+<g><rect x="921" y="128" width="146" height="92" rx="14" fill="#0b2342" stroke="#4585bf" stroke-width="1.6"/>
+<g transform="translate(935,142)"><rect width="28" height="20" rx="3" fill="none" stroke="#9fd0ff" stroke-width="2"/><path d="M8 26H20M14 20V26" stroke="#9fd0ff" stroke-width="2"/></g>
+<text x="973" y="159" font-size="19" font-weight="800" fill="#fff">Linux5</text>
+<text x="935" y="186" font-size="15" font-weight="800" fill="#e0ecf9">192.168.4.0/24</text>
+<text x="935" y="206" font-size="13.5" fill="#a9c4e0">DHCP client</text></g>
+
+<g><rect x="66" y="290" width="240" height="140" rx="16" fill="#0f2c52" stroke="#ff7a59" stroke-width="2.2"/><g transform="translate(84,312)"><rect width="38" height="30" rx="5" fill="#ff7a59"/><g stroke="#0f2c52" stroke-width="2"><path d="M0 10H38M0 20H38M12 0V10M26 10V20M12 20V30"/></g></g><text x="134" y="328" font-size="22" font-weight="800" fill="#fff">Fortinet1</text><text x="134" y="348" font-size="13.5" font-weight="500" fill="#a9c4e0">FortiGate VM &#183; standalone</text><text x="86" y="382" font-size="14.5" fill="#e0ecf9"><tspan font-weight="800" fill="#8fc6ff">port1</tspan><tspan dx="7">192.168.8.130 &#183; AD 10</tspan></text><text x="86" y="406" font-size="14.5" fill="#e0ecf9"><tspan font-weight="800" fill="#8fc6ff">port4</tspan><tspan dx="7">192.168.8.132 &#183; AD 20</tspan></text></g>
+<g><rect x="794" y="290" width="240" height="140" rx="16" fill="#0f2c52" stroke="#ff7a59" stroke-width="2.2"/><g transform="translate(812,312)"><rect width="38" height="30" rx="5" fill="#ff7a59"/><g stroke="#0f2c52" stroke-width="2"><path d="M0 10H38M0 20H38M12 0V10M26 10V20M12 20V30"/></g></g><text x="862" y="328" font-size="22" font-weight="800" fill="#fff">Fortinet2</text><text x="862" y="348" font-size="13.5" font-weight="500" fill="#a9c4e0">FortiGate VM &#183; HA node</text><text x="814" y="382" font-size="14.5" fill="#e0ecf9"><tspan font-weight="800" fill="#8fc6ff">port1</tspan><tspan dx="7">192.168.8.131</tspan></text><text x="814" y="406" font-size="14.5" fill="#e0ecf9"><tspan font-weight="800" fill="#8fc6ff">priority</tspan><tspan dx="7">200</tspan></text><rect x="929.0" y="276" width="89" height="28" rx="14" fill="#0a2240"/><rect x="929.0" y="276" width="89" height="28" rx="14" fill="rgba(46,230,197,.18)" stroke="#2ee6c5" stroke-width="1.8"/><text x="973.5" y="295" font-size="13" font-weight="800" text-anchor="middle" fill="#8ff5e0" letter-spacing=".08em">PRIMARY</text></g>
+<g><rect x="794" y="498" width="240" height="120" rx="16" fill="#0f2c52" stroke="#c58f2d" stroke-width="2.2"/><g transform="translate(812,520)"><rect width="38" height="30" rx="5" fill="#c58f2d"/><g stroke="#0f2c52" stroke-width="2"><path d="M0 10H38M0 20H38M12 0V10M26 10V20M12 20V30"/></g></g><text x="862" y="536" font-size="22" font-weight="800" fill="#fff">Fortinet3</text><text x="862" y="556" font-size="13.5" font-weight="500" fill="#a9c4e0">FortiGate VM &#183; HA node</text><text x="814" y="590" font-size="14.5" fill="#e0ecf9"><tspan font-weight="800" fill="#8fc6ff">priority</tspan><tspan dx="7">100</tspan></text><text x="814" y="614" font-size="14.5" fill="#e0ecf9"><tspan font-weight="800" fill="#8fc6ff">uplink</tspan><tspan dx="7">port1 (standby)</tspan></text><rect x="911.0" y="484" width="107" height="28" rx="14" fill="#0a2240"/><rect x="911.0" y="484" width="107" height="28" rx="14" fill="rgba(255,180,84,.16)" stroke="#ffb454" stroke-width="1.8"/><text x="964.5" y="503" font-size="13" font-weight="800" text-anchor="middle" fill="#ffd9a0" letter-spacing=".08em">SECONDARY</text></g>
+
+<g><rect x="156.0" y="242" width="60" height="26" rx="13" fill="#07182f" stroke="#9fd0ff" stroke-opacity=".8"/><text x="186" y="259.5" font-size="13" font-weight="700" text-anchor="middle" fill="#9fd0ff">port2</text></g><g><rect x="156.0" y="452" width="60" height="26" rx="13" fill="#07182f" stroke="#9fd0ff" stroke-opacity=".8"/><text x="186" y="469.5" font-size="13" font-weight="700" text-anchor="middle" fill="#9fd0ff">port3</text></g><g><rect x="800.0" y="242" width="60" height="26" rx="13" fill="#07182f" stroke="#9fd0ff" stroke-opacity=".8"/><text x="830" y="259.5" font-size="13" font-weight="700" text-anchor="middle" fill="#9fd0ff">port2</text></g><g><rect x="964.0" y="242" width="60" height="26" rx="13" fill="#07182f" stroke="#9fd0ff" stroke-opacity=".8"/><text x="994" y="259.5" font-size="13" font-weight="700" text-anchor="middle" fill="#9fd0ff">port3</text></g>
+<g><rect x="826.0" y="451" width="176" height="26" rx="13" fill="#07182f" stroke="#ffcf8a" stroke-opacity=".8"/><text x="914" y="468.5" font-size="13" font-weight="700" text-anchor="middle" fill="#ffcf8a">HA heartbeat &#183; port4</text></g>
+
+<!-- tunnel label -->
+<g><rect x="452" y="323" width="196" height="46" rx="23" fill="#062a33" stroke="#2ee6c5" stroke-width="2.2"/>
+ <g transform="translate(472,334)" fill="none" stroke="#2ee6c5" stroke-width="2.5" stroke-linecap="round"><rect x="0" y="10" width="20" height="15" rx="3" fill="#0a3a45"/><path d="M4 10V7a6 6 0 0 1 12 0v3"/></g>
+ <text x="502" y="352" font-size="17.5" font-weight="800" fill="#d8fff6">IPsec VPN tunnel</text></g>
+<text x="550" y="396" font-size="15" font-weight="800" text-anchor="middle" fill="#8ff5e0">from1To1 &#8644; from2to1</text>
+<text x="550" y="418" font-size="13.5" text-anchor="middle" fill="#b6cde4">192.168.8.130 &#8644; 192.168.8.131</text>
+<text x="550" y="446" font-size="12.5" text-anchor="middle" fill="#8fb0d0">routes 192.168.4.0/24 + 192.168.6.0/24</text>
+
+<g font-size="13" fill="#a9c4e0" transform="translate(24,672)">
+ <path d="M0 -4H30" stroke="#5ea6e6" stroke-width="2.6"/><text x="38" y="0">LAN link</text>
+ <path d="M120 -4H150" stroke="#8aa9c9" stroke-width="2.6" stroke-dasharray="6 5"/><text x="158" y="0">Backup / standby uplink</text>
+</g>
+</svg></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050f20}
+body{font-family:'Inter',system-ui,sans-serif;color:#e8f1fb;-webkit-font-smoothing:antialiased}
+.stage{position:relative;overflow:hidden;background:
+  radial-gradient(900px 500px at 88% 8%,rgba(46,230,197,.16),transparent 60%),
+  radial-gradient(900px 600px at 6% 108%,rgba(77,163,255,.20),transparent 60%),
+  linear-gradient(120deg,#050f20 0%,#0a2447 58%,#0e4572 100%)}
+.stage::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(130,190,255,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(130,190,255,.055) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.abs{position:absolute}
+.eyebrow{font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7fd6ff}
+.chip{display:inline-block;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 12px;font-size:12px}
+.chip.blue{background:rgba(77,163,255,.18);color:#9fd0ff;border:1px solid rgba(77,163,255,.6)}
+.chip.teal{background:rgba(46,230,197,.16);color:#7ff3dd;border:1px solid rgba(46,230,197,.6)}
+.chip.grey{background:rgba(255,255,255,.08);color:#b9cde2;border:1px solid rgba(255,255,255,.22)}
+
+.stage{width:1200px;height:590px}
+.hd{position:absolute;left:36px;top:34px;right:36px;display:flex;align-items:center;justify-content:space-between}
+.hd h2{font-size:36px;font-weight:800;letter-spacing:-.01em;margin-top:8px;color:#fff}
+.cols{position:absolute;left:36px;right:36px;top:124px;display:flex;gap:14px}
+.col{width:214px}
+.chev{height:56px;display:flex;align-items:center;gap:10px;padding:0 24px 0 24px;color:#04162b;font-weight:800;
+  background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff));
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,16px 50%)}
+.col:first-child .chev{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+.chev .n{font-size:14px;opacity:.7;letter-spacing:.06em}
+.chev .v{font-size:18px;letter-spacing:.05em;text-transform:uppercase}
+.body{margin-top:14px;height:318px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.what{font-size:16px;line-height:1.5;color:#d3e3f4;font-weight:500}
+.ex{margin-top:auto;border-radius:12px;background:rgba(46,230,197,.09);border:1px solid rgba(46,230,197,.4);padding:12px 14px}
+.exl{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7ff3dd;margin-bottom:6px}
+.ext{font-size:14.5px;line-height:1.5;color:#e6f2fd}
+.ext b{color:#fff}
+.ft{position:absolute;left:36px;right:36px;bottom:22px;font-size:14px;color:#8fb0d0;display:flex;justify-content:space-between}
+</style></head><body><div class="stage">
+<div class="hd"><div><div class="eyebrow" style="font-size:15px">SOC &nbsp;·&nbsp; how we investigated</div><h2>From raw log to documented finding</h2></div><span class="chip teal" style="font-size:14px;padding:8px 16px">SOC</span></div>
+<div class="cols"><div class="col"><div class="chev" style="--c:#4da3ff"><span class="n">01</span><span class="v">Collect</span></div>
+<div class="body"><p class="what">Pull Forward Traffic logs and dashboards from the FortiGates.</p><div class="ex"><div class="exl">In our lab</div><div class="ext">Logging set to <b>UTM</b> / <b>All</b> on the policies</div></div></div></div><div class="col"><div class="chev" style="--c:#43b6e6"><span class="n">02</span><span class="v">Triage</span></div>
+<div class="body"><p class="what">Read source, destination, service, action and policy ID. Split allowed from denied.</p><div class="ex"><div class="exl">In our lab</div><div class="ext"><b>192.168.60.2</b> to Google over HTTPS: <b>Deny</b>.<br>DNS to <b>192.168.8.2</b>: <b>Allow</b></div></div></div></div><div class="col"><div class="chev" style="--c:#3cc7d0"><span class="n">03</span><span class="v">Correlate</span></div>
+<div class="body"><p class="what">Tie each decision to its policy, security profiles, routes and identity rules.</p><div class="ex"><div class="exl">In our lab</div><div class="ext">Policy ID 3 <b>to port4</b> carries Web Filter, IPS, Antivirus and SSL inspection</div></div></div></div><div class="col"><div class="chev" style="--c:#33d6bb"><span class="n">04</span><span class="v">Validate</span></div>
+<div class="body"><p class="what">Test a control with a controlled request instead of assuming it works.</p><div class="ex"><div class="exl">In our lab</div><div class="ext">Request to <b>www.bing.com</b> blocked: <b>Local URLfilter Block</b></div></div></div></div><div class="col"><div class="chev" style="--c:#2ee6c5"><span class="n">05</span><span class="v">Document</span></div>
+<div class="body"><p class="what">Record every finding with its capture, its scope and a recommended fix.</p><div class="ex"><div class="exl">In our lab</div><div class="ext">Self-audit: legacy IPsec proposal flagged with a <b>hardening target</b></div></div></div></div></div>
+<div class="ft"><span>Evidence first: every finding is backed by a capture, with its limits stated openly.</span><span>FortiOS 7.0.12 &nbsp;·&nbsp; EVE-NG</span></div>
+</div></body></html>
