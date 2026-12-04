@@ -15,13 +15,13 @@
 <text x="108" y="186">3 FortiGate nodes and 4 Linux endpoints (topology)</text>
 <text x="108" y="236">HTTPS denied by policy, DNS allowed (Forward Traffic)</text>
 <text x="108" y="286">bing.com blocked by the local static URL filter</text>
-<text x="108" y="336">Interfaces, routes and policies reviewed</text>
-<text x="108" y="386">Ping replies from 192.168.52.2 and 192.168.6.2</text>
+<text x="108" y="336">HA cluster shown as Synchronized (Primary/Secondary)</text>
+<text x="108" y="386">Policies, interfaces, routes and IPsec settings reviewed</text>
 <g fill="#ff8f9f" font-weight="700" font-size="20"><text x="640" y="186">✕</text><text x="640" y="236">✕</text><text x="640" y="286">✕</text><text x="640" y="336">✕</text><text x="640" y="386">✕</text></g>
 <text x="672" y="186">IPS signature detection (settings only)</text>
 <text x="672" y="236">Antivirus malware blocking (settings only)</text>
 <text x="672" y="286">FortiGuard-backed inspection (servers unavailable)</text>
-<text x="672" y="336">A validated IPsec VPN implementation</text>
+<text x="672" y="336">HA failover or IPsec tunnel-status tests</text>
 <text x="672" y="386">SIEM, Wazuh or automated alerting</text>
 </g>
 <text x="600" y="458" text-anchor="middle" fill="#a9c5dc" font-size="14">A policy deny proves a policy decision. It does not prove that a destination is malicious.</text>
