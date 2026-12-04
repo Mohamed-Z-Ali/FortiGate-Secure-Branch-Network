@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" font-family="Arial,Helvetica,sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071b36"/><stop offset="1" stop-color="#123f68"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#39c4d8"/><stop offset="1" stop-color="#69a9ff"/></linearGradient>
+</defs>
+<rect width="1200" height="470" rx="22" fill="url(#bg)"/>
+<text x="48" y="52" fill="#8bdde7" font-size="17" font-weight="700" letter-spacing="3">EVIDENCE-FIRST: WHAT THIS LAB PROVES, AND WHAT IT DOES NOT</text>
+<rect x="48" y="66" width="1104" height="3" rx="1.5" fill="url(#ac)"/>
+<rect x="48" y="94" width="540" height="340" rx="18" fill="#0f3a3d" stroke="#2fb8a6" stroke-width="2"/>
+<rect x="612" y="94" width="540" height="340" rx="18" fill="#3a2430" stroke="#b86a7c" stroke-width="2"/>
+<text x="76" y="136" fill="#91eee0" font-size="21" font-weight="700">SUPPORTED BY CAPTURED EVIDENCE</text>
+<text x="640" y="136" fill="#ffb7b7" font-size="21" font-weight="700">NOT CLAIMED</text>
+<g fill="#ffffff" font-size="17">
+<g fill="#2fd1b8" font-weight="700" font-size="20"><text x="76" y="186">✓</text><text x="76" y="236">✓</text><text x="76" y="286">✓</text><text x="76" y="336">✓</text><text x="76" y="386">✓</text></g>
+<text x="108" y="186">3 FortiGate nodes and 4 Linux endpoints (topology)</text>
+<text x="108" y="236">HTTPS denied by policy, DNS allowed (Forward Traffic)</text>
+<text x="108" y="286">bing.com blocked by the local static URL filter</text>
+<text x="108" y="336">Interfaces, routes and policies reviewed</text>
+<text x="108" y="386">Ping replies from 192.168.52.2 and 192.168.6.2</text>
+<g fill="#ff8f9f" font-weight="700" font-size="20"><text x="640" y="186">✕</text><text x="640" y="236">✕</text><text x="640" y="286">✕</text><text x="640" y="336">✕</text><text x="640" y="386">✕</text></g>
+<text x="672" y="186">IPS signature detection (settings only)</text>
+<text x="672" y="236">Antivirus malware blocking (settings only)</text>
+<text x="672" y="286">FortiGuard-backed inspection (servers unavailable)</text>
+<text x="672" y="336">A validated IPsec VPN implementation</text>
+<text x="672" y="386">SIEM, Wazuh or automated alerting</text>
+</g>
+<text x="600" y="458" text-anchor="middle" fill="#a9c5dc" font-size="14">A policy deny proves a policy decision. It does not prove that a destination is malicious.</text>
+</svg>
